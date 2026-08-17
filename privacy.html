@@ -1,0 +1,303 @@
+<style>
+  :root {
+    --bg: #EEF0F4;
+    --surface: #FFFFFF;
+    --ink: #1B1F2A;
+    --ink-soft: #565D6D;
+    --ink-faint: #8890A0;
+    --accent: #6636D6;
+    --accent-ink: #FFFFFF;
+    --line: rgba(27, 31, 42, 0.12);
+    --line-soft: rgba(27, 31, 42, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14151B;
+      --surface: #1B1D25;
+      --ink: #ECEDF2;
+      --ink-soft: #9AA0B0;
+      --ink-faint: #6A7080;
+      --accent: #A385FF;
+      --accent-ink: #14151B;
+      --line: rgba(236, 237, 242, 0.14);
+      --line-soft: rgba(236, 237, 242, 0.08);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14151B;
+    --surface: #1B1D25;
+    --ink: #ECEDF2;
+    --ink-soft: #9AA0B0;
+    --ink-faint: #6A7080;
+    --accent: #A385FF;
+    --accent-ink: #14151B;
+    --line: rgba(236, 237, 242, 0.14);
+    --line-soft: rgba(236, 237, 242, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  header.site {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 2.5rem;
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .mark .dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .mark .word {
+    font-family: ui-serif, Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  nav.site {
+    display: flex;
+    gap: 1.5rem;
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+  }
+
+  nav.site a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.site a:hover,
+  nav.site a:focus-visible {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  nav.site a[aria-current="page"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.9rem;
+  }
+
+  h1 {
+    font-family: ui-serif, Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.6rem;
+    text-wrap: balance;
+  }
+
+  .updated {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+    margin: 0 0 2.4rem;
+  }
+
+  h2 {
+    font-family: ui-serif, Charter, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 2.2rem 0 0.8rem;
+    letter-spacing: -0.005em;
+  }
+
+  p, li {
+    color: var(--ink-soft);
+    margin: 0 0 1rem;
+  }
+
+  ul {
+    padding-left: 1.2rem;
+    margin: 0 0 1.1rem;
+  }
+
+  li { margin-bottom: 0.5rem; }
+
+  strong { color: var(--ink); font-weight: 600; }
+
+  a.inline { color: var(--accent); }
+
+  code {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 0.9em;
+    background: var(--line-soft);
+    padding: 0.1em 0.4em;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0 1.6rem;
+    font-size: 0.92rem;
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  th, td {
+    text-align: left;
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+  }
+
+  td { color: var(--ink-soft); }
+  td code { white-space: nowrap; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.4rem 1.6rem;
+    margin: 1.8rem 0;
+  }
+
+  footer.site {
+    margin-top: 4rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  footer.site a { color: var(--ink-faint); }
+
+  @media (max-width: 520px) {
+    header.site { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    h1 { font-size: 1.6rem; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="site">
+    <a class="mark" href="index.html">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="word">Auto Clips</span>
+    </a>
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated 2026-08-17</p>
+
+    <h2>1. Who this covers</h2>
+    <p>Auto Clips only ever connects to TikTok accounts that its operator has personally authorized. This policy explains what data passes through the tool when that happens — there is no broader audience, sign-up flow, or data collection beyond it.</p>
+
+    <h2>2. What we access</h2>
+    <p>When an account is connected via TikTok's Login Kit, TikTok shares the following with the tool:</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Data</th><th>Source</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>OAuth access &amp; refresh tokens</td>
+            <td>TikTok Login Kit</td>
+            <td>Authenticate future requests without asking to log in again</td>
+          </tr>
+          <tr>
+            <td>Open ID, avatar, display name (<code>user.info.basic</code>)</td>
+            <td>TikTok Login Kit</td>
+            <td>Confirm which account is connected</td>
+          </tr>
+          <tr>
+            <td>Video files &amp; captions</td>
+            <td>Generated locally by the tool</td>
+            <td>Published to the connected account via Content Posting API</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. What we don't do</h2>
+    <ul>
+      <li>We don't sell, rent, or share this data with any third party.</li>
+      <li>We don't use it for advertising, profiling, or analytics.</li>
+      <li>We don't access direct messages, followers, or any TikTok data beyond what's listed above.</li>
+    </ul>
+
+    <h2>4. Where it's stored</h2>
+    <p>Tokens are stored locally, on the machine the operator runs the tool on. They never leave that machine except to make authenticated calls directly to TikTok's own API.</p>
+
+    <h2>5. How to revoke access</h2>
+    <p>Any connected account can revoke Auto Clips' access at any time from TikTok's own app settings, under <strong>Settings and privacy → Security → Apps and websites connected to your account</strong>. Revoking access immediately invalidates the stored tokens.</p>
+
+    <h2>6. Changes to this policy</h2>
+    <p>This policy may be updated as the tool changes. The date above reflects the most recent revision.</p>
+
+    <h2>7. Contact</h2>
+    <p>Questions about this policy can be sent to <a class="inline" href="mailto:sinaxy.axy@gmail.com">sinaxy.axy@gmail.com</a>.</p>
+  </main>
+
+  <footer class="site">
+    <span>Auto Clips — an independent, single-operator project.</span>
+    <a href="mailto:sinaxy.axy@gmail.com">sinaxy.axy@gmail.com</a>
+  </footer>
+</div>
